@@ -1,0 +1,18 @@
+import { NextRequest, NextResponse } from 'next/server';
+import connectDB from '@/lib/db';
+import { User } from '@/lib/models/User';
+
+export async function GET(request: NextRequest) {
+  try {
+    await connectDB();
+    const users = await User.find()
+      .populate('restaurantId', 'name slug')
+      .sort({ createdAt: -1 })
+      .lean();
+    return NextResponse.json(users);
+  } catch (error) {
+    console.error('Error fetching users:', error);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+  }
+}
+
