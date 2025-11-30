@@ -48,15 +48,6 @@ npm install
 cp .env.example .env.local
 ```
 
-Edit `.env.local` with your MongoDB connection string:
-```
-MONGODB_URI=mongodb://localhost:27017/savora
-```
-
-For MongoDB Atlas, use:
-```
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/savora?retryWrites=true&w=majority
-```
 
 4. Seed the database with a demo restaurant:
 ```bash
